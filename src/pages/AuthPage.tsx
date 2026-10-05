@@ -151,8 +151,8 @@ export function AuthPage({
         return;
       }
       const demoProfiles = [
-        { email: 'ravi@finbridge.demo', password: 'FinBridge@123', fullName: 'Ravi Kumar', mobile: '9876543210', finBridgeId: 'FB-USER-8A72K91', demoProfile: 'ravi' as const },
-        { email: 'meena@finbridge.demo', password: 'FinBridge@123', fullName: 'Meena Sharma', mobile: '9876543211', finBridgeId: 'FB-USER-4C19M26', demoProfile: 'meena' as const },
+        { email: 'ravi@flowproof.demo', password: 'FlowProof@123', fullName: 'Ravi Kumar', mobile: '9876543210', finBridgeId: 'FB-USER-8A72K91', demoProfile: 'ravi' as const },
+        { email: 'meena@flowproof.demo', password: 'FlowProof@123', fullName: 'Meena Sharma', mobile: '9876543211', finBridgeId: 'FB-USER-4C19M26', demoProfile: 'meena' as const },
       ];
       const demo = demoProfiles.find((item) => [item.email, item.mobile, item.finBridgeId.toLowerCase()].includes(identifier) && item.password === loginPassword);
       if (!demo) {
@@ -285,7 +285,7 @@ export function AuthPage({
   if (stage === 'connect') {
     return (
       <main className="auth-portal">
-        <header className="auth-top"><a className="brand" href="#home"><Logo /><span>FinBridge</span></a><span className="auth-demo-label">DEMO ENVIRONMENT</span></header>
+        <header className="auth-top"><a className="brand" href="#home"><Logo /><span>FlowProof</span></a><span className="auth-demo-label">DEMO ENVIRONMENT</span></header>
         <div className="connect-wrap">
           <button className="auth-back" type="button" onClick={onBack ?? (() => setStage('register'))}>← Back</button>
           <div className="connect-head"><span className="eyebrow">{pendingAccount ? 'Registration complete · next step' : 'Account settings'}</span>{pendingAccount && <div className="verified-summary"><span>✓ Mobile number verified</span><span>✓ Email address verified</span></div>}<h1>Connect a Financial Account</h1><p>Connect authorized accounts for a unified financial view. No bank password, PIN, CVV or OTP is collected here.</p></div>
@@ -301,7 +301,7 @@ export function AuthPage({
               </div>
               <label className="auth-field">Account type<select value={accountType} onChange={(event) => setAccountType(event.target.value)}><option>Savings</option><option>Current</option><option>Other</option></select></label>
               <div className="auth-consent-copy"><b>Purpose</b><p>Financial analysis, insights and personalized recommendations.</p><b>Data requested</b><p>Demo transaction history and permitted account information.</p></div>
-              <label className="auth-check"><input type="checkbox" checked={financialConsent} onChange={(event) => setFinancialConsent(event.target.checked)} /><span>I authorize access to the selected financial information for the stated purpose. This is separate from creating my FinBridge account.</span></label>
+              <label className="auth-check"><input type="checkbox" checked={financialConsent} onChange={(event) => setFinancialConsent(event.target.checked)} /><span>I authorize access to the selected financial information for the stated purpose. This is separate from creating my FlowProof account.</span></label>
               {error && <p className="auth-error" role="alert">{error}</p>}
               <div className="auth-actions"><button className="btn btn-primary btn-lg" type="button" onClick={() => completeConnection(true)}>Use Demo Account</button><button className="btn" type="button" onClick={() => completeConnection(false)}>Continue to dashboard</button></div>
               <p className="auth-note">Demo connections use masked sample account details only. No live institution is contacted.</p>
@@ -320,7 +320,7 @@ export function AuthPage({
 
   return (
     <main className="auth-portal">
-      <header className="auth-top"><a className="brand" href="#home"><Logo /><span>FinBridge</span></a><span className="auth-demo-label">DEMO ENVIRONMENT</span></header>
+      <header className="auth-top"><a className="brand" href="#home"><Logo /><span>FlowProof</span></a><span className="auth-demo-label">DEMO ENVIRONMENT</span></header>
       <div className="auth-layout">
         <aside className="auth-story">
           <div className="auth-story-copy"><span className="auth-kicker">FINANCIAL CLARITY, ON YOUR TERMS</span><h1>One identity.<br />A clearer view.</h1><p>Understand your finances across authorized accounts, with your consent in control.</p></div>
@@ -347,7 +347,7 @@ export function AuthPage({
           ) : stage === 'register' ? (
             <>
               <button className="auth-back" type="button" onClick={() => { setError(''); setStage('login'); }}>← Back to sign in</button>
-              <span className="eyebrow">Create account · 1 minute</span><h2>Create Your FinBridge Account</h2>
+              <span className="eyebrow">Create account · 1 minute</span><h2>Create Your FlowProof Account</h2>
               <p className="auth-subtitle">Create one secure identity to manage and understand your financial information across authorized financial accounts.</p>
               <form className="auth-form register-form" onSubmit={handleRegister}>
                 <div className="register-fields">
@@ -361,9 +361,9 @@ export function AuthPage({
                   <label className="auth-field">Confirm password <em>Required</em><input type={showPasswords ? 'text' : 'password'} autoComplete="new-password" required value={form.confirmPassword} onChange={(event) => updateForm('confirmPassword', event.target.value)} placeholder="Enter it again" /></label>
                 </div>
                 {form.confirmPassword && <span className={`password-match${form.confirmPassword === form.password ? ' matched' : ''}`} role="status">{form.confirmPassword === form.password ? 'Passwords match' : 'Passwords do not match'}</span>}
-                <div className="password-rules"><div className="strength-row"><b>Password strength</b><span>{passwordScore < 3 ? 'Add more variety' : passwordScore < 5 ? 'Getting stronger' : 'Strong'}</span></div><div className="strength-meter" aria-label={`Password strength ${passwordScore} of 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={passwordScore >= n ? 'filled' : ''} />)}</div><ul><li className={form.password.length >= 8 ? 'valid' : ''}>Minimum 8 characters</li><li className={/[A-Z]/.test(form.password) ? 'valid' : ''}>At least 1 uppercase letter</li><li className={/[a-z]/.test(form.password) ? 'valid' : ''}>At least 1 lowercase letter</li><li className={/\d/.test(form.password) ? 'valid' : ''}>At least 1 number</li><li className={/[^A-Za-z0-9]/.test(form.password) ? 'valid' : ''}>At least 1 special character</li></ul><span className="auth-example">Example: FinBridge@123</span></div>
+                <div className="password-rules"><div className="strength-row"><b>Password strength</b><span>{passwordScore < 3 ? 'Add more variety' : passwordScore < 5 ? 'Getting stronger' : 'Strong'}</span></div><div className="strength-meter" aria-label={`Password strength ${passwordScore} of 5`}>{[1, 2, 3, 4, 5].map((n) => <i key={n} className={passwordScore >= n ? 'filled' : ''} />)}</div><ul><li className={form.password.length >= 8 ? 'valid' : ''}>Minimum 8 characters</li><li className={/[A-Z]/.test(form.password) ? 'valid' : ''}>At least 1 uppercase letter</li><li className={/[a-z]/.test(form.password) ? 'valid' : ''}>At least 1 lowercase letter</li><li className={/\d/.test(form.password) ? 'valid' : ''}>At least 1 number</li><li className={/[^A-Za-z0-9]/.test(form.password) ? 'valid' : ''}>At least 1 special character</li></ul><span className="auth-example">Example: FlowProof@123</span></div>
                 <div className="register-consents">
-                  <label className="auth-check"><input type="checkbox" checked={form.terms} onChange={(event) => updateForm('terms', event.target.checked)} /><span>I agree to FinBridge’s <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b>.</span></label>
+                  <label className="auth-check"><input type="checkbox" checked={form.terms} onChange={(event) => updateForm('terms', event.target.checked)} /><span>I agree to FlowProof’s <b>Terms &amp; Conditions</b> and <b>Privacy Policy</b>.</span></label>
                   <label className="auth-check"><input type="checkbox" checked={form.consentNotice} onChange={(event) => updateForm('consentNotice', event.target.checked)} /><span>I understand that financial information is accessed only after my explicit, separate consent.</span></label>
                 </div>
                 {error && <p className="auth-error" role="alert">{error}</p>}
@@ -373,20 +373,20 @@ export function AuthPage({
             </>
           ) : (
             <>
-              <span className="eyebrow">Your financial home</span><h2>Welcome back</h2><p className="auth-subtitle">Sign in to continue to your FinBridge dashboard.</p>
+              <span className="eyebrow">Your financial home</span><h2>Welcome back</h2><p className="auth-subtitle">Sign in to continue to your FlowProof dashboard.</p>
               <form className="auth-form" onSubmit={handleLogin}>
-                <label className="auth-field">Email, mobile or FinBridge ID<input type="text" autoComplete="username" required value={loginIdentifier} onChange={(event) => setLoginIdentifier(event.target.value)} placeholder="Email, +91 number or FB-USER-ID" /></label>
+                <label className="auth-field">Email, mobile or FlowProof ID<input type="text" autoComplete="username" required value={loginIdentifier} onChange={(event) => setLoginIdentifier(event.target.value)} placeholder="Email, +91 number or FB-USER-ID" /></label>
                 <label className="auth-field">Password<span className="password-input"><input type={showPasswords ? 'text' : 'password'} autoComplete="current-password" required value={loginPassword} onChange={(event) => setLoginPassword(event.target.value)} placeholder="Your password" /><button type="button" onClick={() => setShowPasswords((value) => !value)} aria-label={showPasswords ? 'Hide password' : 'Show password'}>{showPasswords ? 'Hide' : 'Show'}</button></span></label>
                 {error && <p className="auth-error" role="alert">{error}</p>}
                 <button className="btn btn-primary btn-lg auth-submit" type="submit" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
               </form>
-              <div className="demo-login"><b>Try the demo</b><span>Ravi or Meena · synthetic data only · password: FinBridge@123</span><div><button type="button" onClick={() => { setLoginIdentifier('ravi@finbridge.demo'); setLoginPassword('FinBridge@123'); }}>Use Ravi demo</button><button type="button" onClick={() => { setLoginIdentifier('meena@finbridge.demo'); setLoginPassword('FinBridge@123'); }}>Use Meena demo</button></div></div>
-              <p className="auth-switch">New to FinBridge? <button type="button" onClick={() => { setError(''); setStage('register'); }}>Create an account</button></p>
+              <div className="demo-login"><b>Try the demo</b><span>Ravi or Meena · synthetic data only · password: FlowProof@123</span><div><button type="button" onClick={() => { setLoginIdentifier('ravi@flowproof.demo'); setLoginPassword('FlowProof@123'); }}>Use Ravi demo</button><button type="button" onClick={() => { setLoginIdentifier('meena@flowproof.demo'); setLoginPassword('FlowProof@123'); }}>Use Meena demo</button></div></div>
+              <p className="auth-switch">New to FlowProof? <button type="button" onClick={() => { setError(''); setStage('register'); }}>Create an account</button></p>
             </>
           )}
         </section>
       </div>
-      <footer className="auth-footer"><span>FinBridge · Private financial insights</span><span>Registration is separate from financial-data consent.</span></footer>
+      <footer className="auth-footer"><span>FlowProof · Private financial insights</span><span>Registration is separate from financial-data consent.</span></footer>
     </main>
   );
 }

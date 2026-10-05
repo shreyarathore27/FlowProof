@@ -70,16 +70,16 @@ export function FinancialAssistant({ context }: { context: AssistantContext }) {
   return (
     <section className="assistant-live" aria-labelledby="assistant-title">
       <header className="assistant-live-head">
-        <div><span className="section-label">FINBRIDGE AI</span><h2 id="assistant-title">Ask about your finances</h2><p>Answers use the demo figures shown on this dashboard.</p></div>
+        <div><span className="section-label">FLOWPROOF AI</span><h2 id="assistant-title">Ask about your finances</h2><p>Answers use the demo figures shown on this dashboard.</p></div>
         <span className="assistant-status"><i />Server-side AI</span>
       </header>
       <div className="assistant-conversation" aria-live="polite" aria-relevant="additions text">
         {!messages.length && <div className="assistant-intro"><b>What would you like to understand?</b><span>Try a question, or start with one of these:</span><div className="assistant-suggestions">{suggestions.map((suggestion) => <button key={suggestion} type="button" disabled={pending} onClick={() => void ask(suggestion)}>{suggestion}</button>)}</div></div>}
-        {messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}><span>{message.role === 'user' ? 'You' : 'FinBridge AI'}</span><p>{message.content}</p></div>)}
-        {pending && <div className="assistant-message assistant" role="status"><span>FinBridge AI</span><p className="assistant-thinking">Thinking through your numbers…</p></div>}
+        {messages.map((message, index) => <div className={`assistant-message ${message.role}`} key={`${message.role}-${index}`}><span>{message.role === 'user' ? 'You' : 'FlowProof AI'}</span><p>{message.content}</p></div>)}
+        {pending && <div className="assistant-message assistant" role="status"><span>FlowProof AI</span><p className="assistant-thinking">Thinking through your numbers…</p></div>}
       </div>
       {error && <p className="assistant-error" role="alert">{error}</p>}
-      <form className="assistant-compose" onSubmit={submit}><label className="sr-only" htmlFor="financial-question">Ask FinBridge about your finances</label><textarea id="financial-question" rows={2} maxLength={2000} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about your income, spending or savings…" disabled={pending} /><button className="btn btn-primary" type="submit" disabled={pending || !question.trim()} aria-label="Send question">{pending ? 'Thinking…' : 'Ask'}</button></form>
+      <form className="assistant-compose" onSubmit={submit}><label className="sr-only" htmlFor="financial-question">Ask FlowProof about your finances</label><textarea id="financial-question" rows={2} maxLength={2000} value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Ask about your income, spending or savings…" disabled={pending} /><button className="btn btn-primary" type="submit" disabled={pending || !question.trim()} aria-label="Send question">{pending ? 'Thinking…' : 'Ask'}</button></form>
       <p className="assistant-disclaimer">Demo financial figures only. This assistant does not provide credit decisions or access real bank credentials.</p>
     </section>
   );

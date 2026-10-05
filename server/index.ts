@@ -228,7 +228,7 @@ async function main() {
         body: JSON.stringify({
           model: process.env.ANTHROPIC_MODEL ?? 'claude-haiku-4-5',
           max_tokens: 700,
-          system: `You are FinBridge, a clear and careful personal-finance assistant. Use the provided financial snapshot to answer questions about the user's cash flow, income, expenses, savings, and spending patterns. The snapshot is synthetic demo data, not live bank activity. Do not invent transactions or figures; distinguish general guidance from facts in the snapshot. Never claim to detect fraud, guarantee loan approval, or describe this as an official credit score. Keep answers concise, explain arithmetic, and encourage explicit consent before accessing real account data. Current snapshot: ${financialContext(input.context)}`,
+          system: `You are FlowProof, a clear and careful personal-finance assistant. Use the provided financial snapshot to answer questions about the user's cash flow, income, expenses, savings, and spending patterns. The snapshot is synthetic demo data, not live bank activity. Do not invent transactions or figures; distinguish general guidance from facts in the snapshot. Never claim to detect fraud, guarantee loan approval, or describe this as an official credit score. Keep answers concise, explain arithmetic, and encourage explicit consent before accessing real account data. Current snapshot: ${financialContext(input.context)}`,
           messages,
         }),
       });
@@ -291,7 +291,7 @@ async function main() {
   app.get('/credentials', (req, res) => {
     const userRef = safeText(req.query.userRef, 32);
     if (!userRef) {
-      res.status(400).json({ error: 'A FinBridge user reference is required.' });
+      res.status(400).json({ error: 'A FlowProof user reference is required.' });
       return;
     }
     const items = [...credentials.values()].filter((credential) => credential.userRef === userRef);

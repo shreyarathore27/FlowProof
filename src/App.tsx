@@ -13,24 +13,23 @@ export default function App() {
     try { return JSON.parse(localStorage.getItem('finbridge_session_v1') ?? 'null') as AuthSession | null; }
     catch { return null; }
   });
-  const [ready, setReady] = useState(false);
   const [connecting, setConnecting] = useState(false);
   const [authError, setAuthError] = useState('');
 
   useEffect(() => {
     let active = true;
-    A.boot().then(async () => {
-      if (!active) return;
-      if (session) {
-        await A.login(session.demoProfile);
-        setState((s) => ({ pages: { ...s.pages, merchant: 'dashboard' } }));
-      }
-      if (active) setReady(true);
-    }).catch((error: unknown) => {
+    // Show sign-in immediately while demo data loads in the background.
+    A.boot().catch((error: unknown) => {
       if (!active) return;
       setAuthError(error instanceof Error ? error.message : 'Unable to connect to the demo services.');
-      setReady(true);
     });
+    if (session) {
+      A.login(session.demoProfile).then(() => {
+        if (active) setState((s) => ({ pages: { ...s.pages, merchant: 'dashboard' } }));
+      }).catch((error: unknown) => {
+        if (active) setAuthError(error instanceof Error ? error.message : 'Unable to restore your session.');
+      });
+    }
     return () => { active = false; };
   }, []);
 
@@ -54,7 +53,6 @@ export default function App() {
     A.logout();
   };
 
-  if (!ready) return <div className="auth-loading"><span className="brand">FinBridge</span></div>;
   if (!session) return <AuthPage onAuthenticated={authenticate} initialError={authError} />;
   if (connecting) return <AuthPage mode="connect" existingSession={session} onAuthenticated={authenticate} onBack={() => setConnecting(false)} />;
 

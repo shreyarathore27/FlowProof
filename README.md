@@ -6,6 +6,28 @@
 
 ---
 
+## Run the Prototype
+
+Requirements: Node.js 18 or newer and npm.
+
+```bash
+npm install
+npm run dev
+```
+
+Open the local URL printed by Vite. The prototype uses synthetic demo data by default; no bank account is contacted. Sign in with either demo account:
+
+| Demo user | Email | Password |
+| --- | --- | --- |
+| Ravi | `ravi@flowproof.demo` | `FlowProof@123` |
+| Meena | `meena@flowproof.demo` | `FlowProof@123` |
+
+The dashboard introduces the main journey: **Connect** selected accounts, **Understand** income and spending, **Choose** relevant services, and **Share with consent**. Registration or connecting a demo account does not itself authorize sharing financial data.
+
+The frontend shows sign-in while demo data loads in the background. The financial assistant is optional and needs the backend and an `ANTHROPIC_API_KEY`; see [Live Financial Assistant](#live-financial-assistant).
+
+---
+
 ## Live Financial Assistant
 
 The dashboard assistant uses Anthropic Claude through the backend. It does not return canned answers. Configure the key on the server only:

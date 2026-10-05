@@ -1,7 +1,7 @@
 import { api } from '../api/client';
 import type { OrgId, Purpose, UserId } from '../api/types';
 import { weeklyInstalment } from '../lib/format';
-import { getState, initialState, setState, setUser, type LenderPage, type MerchantPage, type View } from './store';
+import { getState, setState, setUser, type LenderPage, type MerchantPage, type View } from './store';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let toastSeq = 0;
@@ -30,9 +30,9 @@ export async function refresh() {
 }
 
 export async function boot() {
-  const profiles = await api.listProfiles();
-  setState(initialState(profiles));
-  await refresh();
+  // These reads are independent. Keep the current UI/session intact while they load.
+  const [profiles] = await Promise.all([api.listProfiles(), refresh()]);
+  setState({ profiles });
 }
 
 // ---------- navigation ----------
@@ -66,9 +66,9 @@ export const anchorSnapshot = () => guard(async () => {
   const uid = me(), u = getState().users[uid];
   if (!u.consent || u.consent.status !== 'ACTIVE' || u.anchorStage) return;
   setUser(uid, { anchorStage: 'platform' });
-  await sleep(800);
+  await sleep(250);
   setUser(uid, { anchorStage: 'verifier' });
-  const [snapshot] = await Promise.all([api.createSnapshot(u.consent.id), sleep(1100)]);
+  const [snapshot] = await Promise.all([api.createSnapshot(u.consent.id), sleep(300)]);
   const matches = await api.getMatches(snapshot.id);
   setUser(uid, { snapshot, matches, anchorStage: 'done' });
   setState({ scrambleHash: snapshot.hash });

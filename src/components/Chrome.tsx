@@ -8,7 +8,7 @@ export function TopBar() {
   const s = useApp();
   return (
     <header className="top">
-      <div className="brand"><Logo /><span className="t">FinBridge</span></div>
+      <div className="brand"><Logo /><span className="t">FlowProof</span></div>
       <span className="net"><i className="pulse" />Drunix · 3 orgs</span>
       <span className="chip" title="Set VITE_USE_MOCK=false to call the real services">API: {api.mode}</span>
       <span className="spacer" />
@@ -57,7 +57,7 @@ export function Sidebar({ onSignOut, accountName }: { onSignOut: () => void; acc
         </div>
       )}
       <nav className="nav">
-        <span className="eyebrow">Your FinBridge</span>
+        <span className="eyebrow">Your FlowProof</span>
         {nav}
       </nav>
     </aside>

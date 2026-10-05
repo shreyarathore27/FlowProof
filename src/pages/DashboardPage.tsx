@@ -62,11 +62,15 @@ export function DashboardPage({
   return (
     <>
       <PageHead
-        eyebrow="FinBridge · Financial overview"
+        eyebrow="FlowProof · Your money, made clearer"
         title={`${greeting}, ${firstName}`}
-        lead={`Here's your financial overview for ${currentMonth}. Demo figures use synthetic sample activity.`}
+        lead={`See money coming in, money going out, and possible next steps for ${currentMonth}. This demo uses sample figures.`}
         action={<div className="row" style={{ flexWrap: 'wrap' }}><button className="btn" type="button" onClick={onAddAccount}>＋ Connect account</button><button className="btn" type="button" onClick={onSignOut}>Sign out</button></div>}
       />
+      <section className="flow-explainer" aria-label="How FlowProof works">
+        <div><span className="eyebrow">HOW IT WORKS</span><h2>From your money activity to useful options</h2><p>You stay in control at every step. FlowProof never shares data until you approve it.</p></div>
+        <ol><li><b>Connect</b><span>Choose the accounts to include.</span></li><li><b>Understand</b><span>See a clear summary of income and spending.</span></li><li><b>Choose</b><span>Review relevant services and why they may fit.</span></li><li><b>Share with consent</b><span>Approve exactly what an organization can see.</span></li></ol>
+      </section>
       <div className="dashboard-toolbar"><span className="eyebrow">FINANCIAL PERIOD</span><div className="seg" role="group" aria-label="Date range">{(['This Month', 'Last 3 Months', '6 Months', 'This Year'] as Range[]).map((option) => <button key={option} type="button" aria-pressed={range === option} onClick={() => setRange(option)}>{option}</button>)}</div></div>
       <div className="metrics-grid dashboard-kpis">
         <div className="metric-card"><span>Total inflow</span><strong>{inr(periodTotals.income)}</strong><small>All incoming funds · demo</small></div>
@@ -74,10 +78,10 @@ export function DashboardPage({
         <div className="metric-card"><span>Savings</span><strong>{inr(periodTotals.savings)}</strong><small>{savingsRate}% of inflow</small></div>
         <div className="metric-card"><span>Net cash flow</span><strong>{inr(range === 'This Month' ? finance.overview.cashFlow : periodTotals.income - periodTotals.expenses)}</strong><small>{periodTotals.income >= periodTotals.expenses ? 'Positive cash flow' : 'Negative cash flow'}</small></div>
         <button className="metric-card metric-action" type="button" onClick={onAddAccount}><span>Connected accounts</span><strong>{session.connectedAccounts.length}</strong><small>{session.connectedAccounts.length ? session.connectedAccounts.map((account) => account.institution).join(' · ') : 'Connect a demo account →'}</small></button>
-        <button className="metric-card metric-action" type="button" onClick={() => A.goto('verification')}><span>Financial health</span><strong>{healthScore}/100</strong><small>FinBridge profile · not a credit score →</small></button>
+        <button className="metric-card metric-action" type="button" onClick={() => A.goto('verification')}><span>Financial health</span><strong>{healthScore}/100</strong><small>FlowProof profile · not a credit score →</small></button>
       </div>
       <section className="dashboard-welcome">
-        <div><span className="eyebrow">YOUR FINBRIDGE ID</span><h2>{session.email}</h2><p>One identity for the financial accounts you choose to connect.</p></div>
+        <div><span className="eyebrow">YOUR FLOWPROOF ID</span><h2>{session.email}</h2><p>One identity for the financial accounts you choose to connect.</p></div>
         <span className="dashboard-id">{session.finBridgeId ?? `FB-USER-${session.demoProfile === 'ravi' ? '8A72K91' : '4C19M26'}`}</span>
       </section>
       <section className="dashboard-finance">
@@ -97,16 +101,16 @@ export function DashboardPage({
         </div>
         <section className="sub-card dashboard-insights"><div className="section-label">Personalized insights</div><ul className="insight-list">{finance.insights.map((insight) => <li key={insight}>{insight}</li>)}</ul></section>
         <div className="analytics-grid">
-          <div className="sub-card"><div className="section-label">FinBridge financial health profile</div><p className="health-summary">{finance.health.summary}</p><div className="health-grid">{finance.health.metrics.map((metric) => <div className="health-card" key={metric.label}><div className="row between"><span>{metric.label}</span><Pill tone={metric.tone === 'warn' ? 'warn' : metric.tone === 'ok' ? 'ok' : 'neutral'}>{metric.score}/100</Pill></div><p>{metric.description}</p></div>)}</div><small className="muted">{finance.health.narrative} This is not an official credit score.</small></div>
+          <div className="sub-card"><div className="section-label">FlowProof financial health profile</div><p className="health-summary">{finance.health.summary}</p><div className="health-grid">{finance.health.metrics.map((metric) => <div className="health-card" key={metric.label}><div className="row between"><span>{metric.label}</span><Pill tone={metric.tone === 'warn' ? 'warn' : metric.tone === 'ok' ? 'ok' : 'neutral'}>{metric.score}/100</Pill></div><p>{metric.description}</p></div>)}</div><small className="muted">{finance.health.narrative} This is not an official credit score.</small></div>
           <div className="sub-card"><div className="section-label">Recommendation engine</div><div className="recommendation-list">{finance.recommendations.map((item) => <div className="recommendation-item" key={item.title}><div className="row between"><strong>{item.title}</strong><Pill tone="neutral">{item.category}</Pill></div><p>{item.reason}</p><small>{item.organization} · {item.fit}</small><div className="recommendation-note">{item.notApproval}</div></div>)}</div></div>
         </div>
         <p className="dashboard-sample-note"><b>Demo profile</b><span>Financial figures are synthetic examples from {profile.profile.name} · {profile.profile.biz}. Authorize financial-data access separately before using real account information.</span></p>
       </section>
       <div className="assistant-launcher">
-        <button className="assistant-fab" type="button" title="Ask FinBridge" aria-label="Ask FinBridge" aria-expanded={assistantOpen} aria-controls="financial-assistant-dialog" onClick={() => setAssistantOpen((open) => !open)}><Icon name="chat" /></button>
+        <button className="assistant-fab" type="button" title="Ask FlowProof" aria-label="Ask FlowProof" aria-expanded={assistantOpen} aria-controls="financial-assistant-dialog" onClick={() => setAssistantOpen((open) => !open)}><Icon name="chat" /></button>
         <div className={`assistant-overlay${assistantOpen ? ' open' : ''}`} aria-hidden={!assistantOpen} onClick={(event) => { if (event.target === event.currentTarget) setAssistantOpen(false); }}>
           <section className="assistant-dialog" id="financial-assistant-dialog" role="dialog" aria-modal="true" aria-labelledby="assistant-title">
-            <button className="assistant-close" type="button" aria-label="Close FinBridge assistant" onClick={() => setAssistantOpen(false)}><Icon name="close" /></button>
+            <button className="assistant-close" type="button" aria-label="Close FlowProof assistant" onClick={() => setAssistantOpen(false)}><Icon name="close" /></button>
             <FinancialAssistant context={assistantContext} />
           </section>
         </div>
