@@ -44,7 +44,7 @@ export function AccountPage() {
                 </div>
               )}
               {u.dataDeleted && (
-                <p className="muted" style={{ margin: 0 }}><b style={{ color: 'var(--ink)' }}>Data deleted.</b> {count(profile.txCount)} transactions removed. The ledger keeps only hashes and events.</p>
+                <div className="flex flex-col gap-3"><p className="muted" style={{ margin: 0 }}><b style={{ color: 'var(--ink)' }}>Data deleted.</b> {count(profile.txCount)} transactions removed. The ledger keeps only hashes and events.</p><button className="btn btn-primary self-start" onClick={() => { A.pickApplicant(uid); A.setView('lender'); A.goto('desk'); }}>Test another lender request →</button></div>
               )}
             </div>
           ) : (

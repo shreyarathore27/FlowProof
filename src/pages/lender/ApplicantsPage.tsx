@@ -112,6 +112,7 @@ export function ApplicantsPage() {
             </div>
             <div className="calc"><span>Weekly instalment via AutoPay</span><b className="num">{inr(weeklyInstalment(form.amount, form.apr, form.weeks))}</b></div>
             <div><button className="btn btn-primary" onClick={A.postOffer} disabled={!canOffer}>Post offer to {app?.first}</button></div>
+            {offer && <div><button className="btn" onClick={() => { A.setView('merchant'); A.goto('offer'); }}>Return to {app?.first}’s offer →</button></div>}
           </div>
 
           {s.agreements.length > 0 && (

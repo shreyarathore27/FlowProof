@@ -3,8 +3,8 @@ import { Empty, PageHead, Pill } from '../../components/ui';
 import { useMerchant } from './useMerchant';
 
 export function OptionsPage() {
-  const { s, u } = useMerchant();
-  const head = <PageHead eyebrow="Step 3 · Options" title="Your options" lead={u.matches ? 'Matches come from fixed rules. The explanation only restates them.' : undefined} />;
+  const { s, u, uid } = useMerchant();
+  const head = <PageHead eyebrow="Step 3 · Options" title="Your options" lead={u.matches ? 'Matches come from fixed rules. The explanation only restates them.' : undefined} action={u.matches ? <button className="btn btn-primary" onClick={() => { A.pickApplicant(uid); A.setView('lender'); A.goto('desk'); }}>Continue to lender review →</button> : undefined} />;
 
   if (!u.matches) {
     const msg = u.dataDeleted ? 'Your data was deleted after you revoked consent.'

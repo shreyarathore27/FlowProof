@@ -1,7 +1,7 @@
 import { api } from '../api/client';
 import type { OrgId, Purpose, UserId } from '../api/types';
 import { weeklyInstalment } from '../lib/format';
-import { getState, setState, setUser, type LenderPage, type MerchantPage, type View } from './store';
+import { getState, initialState, setState, setUser, type LenderPage, type MerchantPage, type View } from './store';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 let toastSeq = 0;
@@ -158,7 +158,8 @@ export const setFilter = (filter: 'all' | 'refused') => setState({ filter });
 export const dismissError = () => setState({ error: null });
 
 export async function reset() {
-  setState({ playing: false });
+  const profiles = getState().profiles;
   await api.demo?.reset();
+  setState(initialState(profiles));
   await boot();
 }

@@ -14,7 +14,7 @@ export function OfferPage() {
     return (
       <>
         <PageHead eyebrow="Step 4 · Offer" title="Offers" />
-        <Empty title="No offer yet" action={active && <button className="btn btn-primary" onClick={() => A.setView('lender')}>Open Lender portal</button>}>
+        <Empty title="No offer yet" action={active && <button className="btn btn-primary" onClick={() => { A.pickApplicant(s.merchant ?? 'ravi'); A.setView('lender'); A.goto('desk'); }}>Open lender request desk</button>}>
           {active ? 'Kosh Capital can request your data and send an offer. Switch to the Lender portal to act as the lender.' : 'Grant consent so a lender can review your profile.'}
         </Empty>
       </>

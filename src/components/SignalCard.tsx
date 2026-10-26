@@ -39,8 +39,8 @@ function Sparkline({ weekly, festivalWeek }: { weekly: number[]; festivalWeek?: 
       <svg className="spark w-full h-auto overflow-visible" viewBox={`-6 -18 ${W + 12} ${H + 36}`} role="img" aria-label="Weekly UPI sales curve">
         <defs>
           <linearGradient id="sparkGradient" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#2DD4BF" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#2DD4BF" stopOpacity="0.0" />
+            <stop offset="0%" stopColor="#F26522" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#F26522" stopOpacity="0.0" />
           </linearGradient>
           <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
             <feGaussianBlur stdDeviation="3" result="blur" />
@@ -59,23 +59,23 @@ function Sparkline({ weekly, festivalWeek }: { weekly: number[]; festivalWeek?: 
         <path d={`${line} L${W} ${H} L0 ${H} Z`} fill="url(#sparkGradient)" />
 
         {/* Stroke line with glow */}
-        <path d={line} fill="none" stroke="#2DD4BF" strokeWidth={2.4} strokeLinejoin="round" filter="url(#glow)" />
+        <path d={line} fill="none" stroke="#F26522" strokeWidth={2.4} strokeLinejoin="round" filter="url(#glow)" />
 
         {/* Festival week marker */}
         {fest && (
           <g>
-            <line x1={fest[0]} x2={fest[0]} y1={fest[1]} y2={H} stroke="#F59E0B" strokeDasharray="2 3" strokeWidth={1.5} />
-            <circle cx={fest[0]} cy={fest[1]} r={4} fill="#F59E0B" />
-            <rect x={fest[0] - 42} y={fest[1] - 18} width="84" height="14" rx="4" fill="rgba(245, 158, 11, 0.2)" stroke="#F59E0B" strokeWidth="0.8" />
-            <text x={fest[0]} y={fest[1] - 8} textAnchor="middle" fill="#FBBF24" fontSize="8.5" fontFamily="IBM Plex Mono, monospace" fontWeight="600">
+            <line x1={fest[0]} x2={fest[0]} y1={fest[1]} y2={H} stroke="#8978B1" strokeDasharray="2 3" strokeWidth={1.5} />
+            <circle cx={fest[0]} cy={fest[1]} r={4} fill="#8978B1" />
+            <rect x={fest[0] - 42} y={fest[1] - 18} width="84" height="14" rx="4" fill="rgba(137, 120, 177, 0.18)" stroke="#8978B1" strokeWidth="0.8" />
+            <text x={fest[0]} y={fest[1] - 8} textAnchor="middle" fill="#76639F" fontSize="8.5" fontFamily="IBM Plex Mono, monospace" fontWeight="600">
               festive surge
             </text>
           </g>
         )}
 
         {/* Pulse beacon on latest week */}
-        <circle cx={last[0]} cy={last[1]} r={7} fill="#FB7185" opacity="0.3" className="animate-ping" />
-        <circle cx={last[0]} cy={last[1]} r={4} fill="#FB7185" />
+        <circle cx={last[0]} cy={last[1]} r={7} fill="#F26522" opacity="0.3" className="animate-ping" />
+        <circle cx={last[0]} cy={last[1]} r={4} fill="#F26522" />
 
         {/* Axes labels */}
         <text x={0} y={H + 18} fill="var(--faint)" fontSize="10" fontFamily="IBM Plex Mono, monospace">

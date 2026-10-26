@@ -1,7 +1,7 @@
 import { api } from '../api/client';
 import * as A from '../state/actions';
 import { stopDemo } from '../state/demo';
-import { currentPage, setDemoSpeed, togglePauseDemo, toggleTheme, useApp, type MerchantPage } from '../state/store';
+import { currentPage, setDemoSpeed, togglePauseDemo, toggleTheme, useApp, type LenderPage, type MerchantPage } from '../state/store';
 import { Icon, Logo } from './ui';
 
 export function TopBar() {
@@ -12,6 +12,10 @@ export function TopBar() {
       <span className="net"><i className="pulse" />Drunix · 3 orgs</span>
       <span className="chip" title="Set VITE_USE_MOCK=false to call the real services">API: {api.mode}</span>
       <span className="spacer" />
+      <div className="seg portal-switch" role="group" aria-label="Choose demo view">
+        <button type="button" aria-pressed={s.view === 'merchant'} onClick={() => A.setView('merchant')}>Merchant</button>
+        <button type="button" aria-pressed={s.view === 'lender'} onClick={() => { A.pickApplicant(s.merchant ?? 'ravi'); A.setView('lender'); A.goto('desk'); }}>Lender</button>
+      </div>
       <button
         data-always
         className="theme-toggle"
@@ -32,19 +36,24 @@ export function Sidebar({ onSignOut, accountName }: { onSignOut: () => void; acc
   const refused = s.ledger.filter((e) => e.status === 'REFUSED').length;
   const profile = s.profiles.find((p) => p.id === s.merchant);
 
-  const item = (k: MerchantPage, label: string, icon: string = k) => (
+  const item = (k: MerchantPage | LenderPage, label: string, icon: string = k) => (
     <button key={k} onClick={() => A.goto(k)} aria-current={page === k ? 'page' : undefined}>
       <Icon name={icon} />{label}
       {k === 'ledger' && <span className={`count${refused ? ' bad' : ''}`}>{s.ledger.length}</span>}
     </button>
   );
 
-  const nav = [
+  const nav = s.view === 'merchant' ? [
     item('dashboard', 'Overview', 'desk'),
-    item('recommendations', 'Find services', 'options'),
-    item('history', 'Sharing history', 'account'),
-    item('verification', 'DRUNIX verification', 'ledger'),
-    item('consents', 'Consent center', 'consent'),
+    item('consent', 'Share with consent', 'consent'),
+    item('signals', 'Signals & proof', 'signals'),
+    item('options', 'Matched services', 'options'),
+    item('offer', 'Offer & repayment', 'offer'),
+    item('account', 'Consent & data control', 'account'),
+    item('ledger', 'Activity ledger', 'ledger'),
+  ] : [
+    item('desk', 'Request & offer desk', 'desk'),
+    item('ledger', 'Activity ledger', 'ledger'),
   ];
 
   return (
@@ -57,7 +66,7 @@ export function Sidebar({ onSignOut, accountName }: { onSignOut: () => void; acc
         </div>
       )}
       <nav className="nav">
-        <span className="eyebrow">Your FlowProof</span>
+        <span className="eyebrow">{s.view === 'merchant' ? 'Merchant workspace' : 'Lender workspace'}</span>
         {nav}
       </nav>
     </aside>

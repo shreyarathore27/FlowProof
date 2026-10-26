@@ -63,9 +63,9 @@ export const freshUser = (): UserState => ({
 
 export const getStoredTheme = (): 'light' | 'dark' => {
   if (typeof window === 'undefined') return 'light';
-  const saved = localStorage.getItem('flowproof_theme');
+  const saved = localStorage.getItem('flowproof_theme_v2');
   if (saved === 'light' || saved === 'dark') return saved;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return 'light';
 };
 
 export const applyThemeToDom = (theme: 'light' | 'dark') => {
@@ -116,7 +116,7 @@ export function toggleTheme() {
 export function setTheme(next: 'light' | 'dark') {
   activeTheme = next;
   if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('flowproof_theme', next);
+    localStorage.setItem('flowproof_theme_v2', next);
   }
   applyThemeToDom(next);
   setState({ theme: next });
