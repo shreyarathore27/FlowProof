@@ -54,7 +54,7 @@ export default function App() {
     setAuthError('');
     try {
       await A.login(next.demoProfile);
-      localStorage.setItem('finbridge_session_v1', JSON.stringify(next));
+      try { localStorage.setItem('finbridge_session_v1', JSON.stringify(next)); } catch { /* Session still works for this tab. */ }
       setSession(next);
       setConnecting(false);
       setState((s) => ({ view: 'merchant', pages: { ...s.pages, merchant: 'dashboard' } }));
@@ -64,7 +64,7 @@ export default function App() {
   };
 
   const signOut = () => {
-    localStorage.removeItem('finbridge_session_v1');
+    try { localStorage.removeItem('finbridge_session_v1'); } catch { /* Sign out in memory even when storage is blocked. */ }
     setSession(null);
     setConnecting(false);
     A.logout();

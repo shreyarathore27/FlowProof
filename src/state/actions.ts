@@ -44,8 +44,15 @@ export function goto(page: MerchantPage | LenderPage) {
   window.scrollTo({ top: 0 });
 }
 export async function login(userId: UserId) {
-  await api.login(userId);
-  setState((s) => ({ merchant: userId, view: 'merchant', pages: { ...s.pages, merchant: 'consent' } }));
+  const { profile } = await api.login(userId);
+  // A restored session can finish login before boot() has loaded the profile
+  // list. Seed the selected profile so the consent screen can render safely.
+  setState((s) => ({
+    profiles: s.profiles.some((item) => item.id === profile.id) ? s.profiles : [profile, ...s.profiles],
+    merchant: userId,
+    view: 'merchant',
+    pages: { ...s.pages, merchant: 'consent' },
+  }));
 }
 export const logout = () => setState((s) => ({ merchant: null, pages: { ...s.pages, merchant: 'consent' } }));
 

@@ -63,8 +63,12 @@ export const freshUser = (): UserState => ({
 
 export const getStoredTheme = (): 'light' | 'dark' => {
   if (typeof window === 'undefined') return 'light';
-  const saved = localStorage.getItem('flowproof_theme_v2');
-  if (saved === 'light' || saved === 'dark') return saved;
+  try {
+    const saved = window.localStorage.getItem('flowproof_theme_v2');
+    if (saved === 'light' || saved === 'dark') return saved;
+  } catch {
+    // Storage can be unavailable in private or restricted browser contexts.
+  }
   return 'light';
 };
 
@@ -115,9 +119,7 @@ export function toggleTheme() {
 }
 export function setTheme(next: 'light' | 'dark') {
   activeTheme = next;
-  if (typeof localStorage !== 'undefined') {
-    localStorage.setItem('flowproof_theme_v2', next);
-  }
+  try { window.localStorage?.setItem('flowproof_theme_v2', next); } catch { /* Keep the in-memory theme working. */ }
   applyThemeToDom(next);
   setState({ theme: next });
 }
